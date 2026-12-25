@@ -70,7 +70,7 @@ def _summarize_via_ollama(prompt: str) -> str | None:
 
         response = requests.post(
             f"{host.rstrip('/')}/api/generate",
-            json={"model": model, "prompt": prompt, "stream": False},
+            json={"model": model, "prompt": prompt, "stream": False, "think": False},
             timeout=120,
         )
         response.raise_for_status()
