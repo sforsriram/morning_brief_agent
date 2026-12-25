@@ -1,0 +1,19 @@
+# Personal watchlist and secrets never get committed
+config.yaml
+.env
+
+# Generated briefs
+briefs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

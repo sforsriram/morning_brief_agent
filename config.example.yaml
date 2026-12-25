@@ -1,0 +1,25 @@
+# Sample watchlist. Copy this file to config.yaml and edit it with your
+# own tickers. config.yaml is gitignored, so your real watchlist and any
+# option positions you track stay on your machine.
+#
+# Each entry:
+#   ticker:  required, e.g. AAPL
+#   strike:  optional option strike you care about
+#   expiry:  optional option expiry date (YYYY-MM-DD)
+#   type:    optional, "put" or "call" (required if strike is set)
+#   note:    optional free-text note shown in the brief
+
+watchlist:
+  - ticker: SPY
+    note: Market benchmark
+  - ticker: NVDA
+    strike: 150
+    expiry: 2027-01-29
+    type: put
+    note: Sample cash-secured put
+  - ticker: AAPL
+    strike: 380
+    expiry: 2027-01-15
+    type: call
+    note: Sample covered call
+  - ticker: MSFT
