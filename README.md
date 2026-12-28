@@ -54,6 +54,9 @@ Full sample: [examples/sample_brief.md](examples/sample_brief.md)
   (`qwen3.5:4b` at `http://localhost:11434`), any OpenAI-compatible API
   if you set a key, and a templated fallback if no LLM is reachable.
   The brief never crashes because a model is offline.
+- **Telegram delivery** — `python main.py --telegram` sends the brief
+  to your phone via a Telegram bot (token + chat id in `.env`, see
+  `.env.example`). Plain text, auto-split under Telegram's message limit.
 - **Graceful degradation** — if a data source fails for one ticker, the
   rest of the brief still generates.
 
@@ -99,6 +102,7 @@ morning_brief_agent/
 │   ├── news.py           # Yahoo RSS headlines + dedupe
 │   ├── strikes.py        # strike cushion / status math
 │   ├── summarizer.py     # Ollama / API / templated fallback
+│   ├── delivery.py       # Telegram delivery
 │   └── brief.py          # markdown assembly
 ├── tests/                # pytest: strike math, dedupe, formatting
 └── examples/
@@ -114,7 +118,7 @@ python -m pytest tests/ -q
 
 ## Roadmap
 
-- Delivery: email / WhatsApp / Telegram
+- Delivery: email / WhatsApp (Telegram done)
 - Scheduling: run automatically before market open
 - Options chain data: Greeks and implied volatility for tracked strikes
 - Charts: price vs strike sparkline in the brief

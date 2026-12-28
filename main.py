@@ -5,6 +5,7 @@ Usage:
     python main.py                 # uses config.yaml (or the example)
     python main.py --config path   # uses a specific config file
     python main.py --no-llm        # skip the LLM, templated summary only
+    python main.py --telegram      # also send the brief to Telegram
 
 Writes briefs/YYYY-MM-DD.md and prints the brief to the terminal.
 """
@@ -18,6 +19,7 @@ from pathlib import Path
 
 import yaml
 
+from src.delivery import DeliveryError, send_telegram
 from src.brief import (
     TickerBrief,
     fallback_lines,
@@ -74,6 +76,13 @@ def build_briefs(watchlist: list[dict]) -> list[TickerBrief]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows consoles default to cp1252 and crash printing emoji
+    # status markers; force UTF-8 so the brief always prints.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
@@ -85,6 +94,12 @@ def main(argv: list[str] | None = None) -> int:
         "--no-llm",
         action="store_true",
         help="Skip the LLM summary; use the templated fallback",
+    )
+    parser.add_argument(
+        "--telegram",
+        action="store_true",
+        help="Also deliver the brief via Telegram "
+        "(needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env)",
     )
     parser.add_argument(
         "--output-dir",
@@ -129,6 +144,14 @@ def main(argv: list[str] | None = None) -> int:
 
     print(markdown)
     print(f"Saved to {output_path}", file=sys.stderr)
+
+    if args.telegram:
+        try:
+            sent = send_telegram(markdown)
+        except DeliveryError as exc:
+            print(f"Telegram delivery failed: {exc}", file=sys.stderr)
+            return 1
+        print(f"Sent to Telegram ({sent} message(s)).", file=sys.stderr)
     return 0
 
 
