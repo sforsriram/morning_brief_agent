@@ -157,10 +157,7 @@ def render_brief(
             out.append("- Headlines (last 24h):")
             for headline in brief.headlines:
                 source = f" ({headline.source})" if headline.source else ""
-                if headline.link:
-                    out.append(f"  - [{headline.title}]({headline.link}){source}")
-                else:
-                    out.append(f"  - {headline.title}{source}")
+                out.append(f"  - {headline.title}{source}")
         out.append("")
 
     out.append("---")

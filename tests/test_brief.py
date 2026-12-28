@@ -36,7 +36,8 @@ def test_render_brief_contains_key_sections():
     assert "### NVDA" in markdown
     assert "$180.00" in markdown
     assert "inside option expiry" in markdown
-    assert "[Nvidia update](https://example.com)" in markdown
+    assert "Nvidia update" in markdown
+    assert "https://example.com" not in markdown
     assert "not investment advice" in markdown
 
 

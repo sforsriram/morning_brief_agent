@@ -53,14 +53,19 @@ def parse_expiry(value) -> date | None:
 
 def build_briefs(watchlist: list[dict]) -> list[TickerBrief]:
     briefs: list[TickerBrief] = []
+    seen_tickers: set[str] = set()
     for entry in watchlist:
         ticker = str(entry["ticker"]).upper()
         snapshot = fetch_snapshot(ticker)
+        # A ticker can appear twice (e.g. two option legs); only show
+        # its headlines on the first entry so they don't repeat.
+        headlines = [] if ticker in seen_tickers else fetch_headlines(ticker)
+        seen_tickers.add(ticker)
         brief = TickerBrief(
             ticker=ticker,
             note=str(entry.get("note", "") or ""),
             snapshot=snapshot,
-            headlines=fetch_headlines(ticker),
+            headlines=headlines,
         )
         strike = entry.get("strike")
         if strike is not None and snapshot.last_price is not None:
