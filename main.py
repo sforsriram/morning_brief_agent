@@ -76,6 +76,13 @@ def build_briefs(watchlist: list[dict]) -> list[TickerBrief]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows consoles default to cp1252 and crash printing emoji
+    # status markers; force UTF-8 so the brief always prints.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
