@@ -17,3 +17,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local Task Scheduler launcher
+run_morning_brief.cmd
